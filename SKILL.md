@@ -1,11 +1,28 @@
 ---
 name: motioncopy
-description: Reconstruct editable text animation from a supplied reference video through frame-by-frame analysis, measured motion and visual comparison. Use to copy a new reference's motion onto different text, not to apply a fixed preset.
+description: Reconstruct editable text animation from a supplied reference video through frame-by-frame analysis, measured motion and visual comparison, or apply one of seven bundled saved text effects (line-flip 逐行翻转, letter-drop 逐字掉落, sequential-reveal 依次出现, split-slide 切开, left-bounce 左边弹入, white-strip-reveal 白底, white-label-pop 白底弹出) to new text. Use to copy a reference video's text motion, or when the user names one of the saved effects.
 ---
 
 # motioncopy
 
 Reconstruct the motion shown in the supplied video with the user's text. This is a reference-analysis workflow, not a particular effect. Infer the mechanism from each new reference; never default to a previous flip, drop or fly-in.
+
+## Two modes
+
+1. **Saved effect** — the user names one of the bundled effects below (by English or Chinese name) and supplies text, with no new reference video. Read that effect's `EFFECT.md` and `references/integration.md`, then use its measured `motion-curves.json` and `scripts/motion.mjs` sampler. Skip steps 1–2; follow step 3's text, layout and duration rules and step 4's verification.
+2. **New reference** — the user supplies a reference video. Run the full workflow below. Do not substitute a saved effect because it looks similar; if one matches closely, mention it and let the user choose.
+
+| Effect | 中文 | Folder |
+| --- | --- | --- |
+| Line Flip | 逐行翻转 | [effects/line-flip](effects/line-flip/EFFECT.md) |
+| Letter Drop | 逐字掉落 | [effects/letter-drop](effects/letter-drop/EFFECT.md) |
+| Sequential Reveal | 依次出现 | [effects/sequential-reveal](effects/sequential-reveal/EFFECT.md) |
+| Split Slide | 切开 | [effects/split-slide](effects/split-slide/EFFECT.md) |
+| Left Bounce | 左边弹入 | [effects/left-bounce](effects/left-bounce/EFFECT.md) |
+| White Strip Reveal | 白底 | [effects/white-strip-reveal](effects/white-strip-reveal/EFFECT.md) |
+| White Label Pop | 白底弹出 | [effects/white-label-pop](effects/white-label-pop/EFFECT.md) |
+
+Samplers need Node 18+ (or any modern JavaScript runtime); they output per-unit transforms and do not render video. Line Flip and Letter Drop also include optional React adapters. If the request names an effect ambiguously (e.g. "白底" vs "白底弹出"), ask which one.
 
 ## Inputs and scope
 
@@ -57,4 +74,4 @@ For timeline edits, inspect actual composed frames: first appearance, maximum ov
 
 Keep the reference untouched. Save analysis, measured curves and a short record of placement, checks and limitations in the working project. Report completion only after actual rendering is inspected; distinguish timeline edits from exported files.
 
-Do not create another named effect skill, modify this workflow or publish the library merely because a recreation succeeded; do that when requested. No model or agent product is required. Available tools determine the implementation.
+Do not add a new saved effect under `effects/`, modify this workflow or publish the library merely because a recreation succeeded; do that when requested. No model or agent product is required. Available tools determine the implementation.
