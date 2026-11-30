@@ -10,23 +10,13 @@ Give it a clip of a text effect you like. The skill extracts the frames, measure
 
 ## Install / 安装
 
-### Claude (claude.ai web, desktop, mobile)
-
-1. Download **`motioncopy.zip`** from the [latest release](../../releases/latest).
-   从 [最新 Release](../../releases/latest) 下载 **`motioncopy.zip`**（不要用 GitHub 绿色 `Code` 按钮的 Download ZIP，那个结构不对）。
-2. Make sure **Settings → Capabilities → Code execution and file creation** is on.
-   确认 **Settings → Capabilities → Code execution and file creation** 已开启。
-3. Go to **Customize → Skills → + → Create skill → Upload a skill**, and upload the zip.
-   打开 **Customize → Skills → + → Create skill → Upload a skill**，上传这个 zip。
-
-Skills enabled in Claude settings also load in Claude Code when you sign in with the same account.
-在 Claude 设置里启用的 skill，用同一账号登录 Claude Code 时也会自动加载。
-
-### Claude Code (manual)
+### Claude Code
 
 ```sh
 git clone https://github.com/YuriAILab/motioncopy ~/.claude/skills/motioncopy
 ```
+
+Restart Claude Code after installing. / 安装后重启 Claude Code。
 
 ### Codex
 
