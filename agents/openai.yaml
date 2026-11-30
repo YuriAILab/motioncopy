@@ -1,0 +1,4 @@
+interface:
+  display_name: "motioncopy"
+  short_description: "Reconstruct text motion from reference video"
+  default_prompt: "Use $motioncopy to reconstruct the motion in my reference video with my text."
