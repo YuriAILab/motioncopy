@@ -58,3 +58,7 @@ Attach or point to a reference video and give your text, e.g.:
 - `references/reconstruction.md` — how to measure and fit motion from pixels
 - `scripts/extract_frames.py` — exact frame extraction with a timestamp manifest
 - `agents/openai.yaml` — Codex display metadata
+
+## License
+
+MIT © YuriAILab
